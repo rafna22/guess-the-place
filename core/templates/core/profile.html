@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 p-5" style="border-radius: 16px;">
+            
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-dark">Your Profile</h3>
+                <p class="text-muted">Update your personal details below.</p>
+            </div>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <h5 class="fw-semibold mb-3 border-bottom pb-2 text-dark">Account Information</h5>
+                {{ user_form.as_p }}
+                
+                <h5 class="fw-semibold mb-3 mt-4 border-bottom pb-2 text-dark">Additional Details</h5>
+                {{ profile_form.as_p }}
+                
+                <button type="submit" class="btn btn-dark w-100 mt-4" style="border-radius: 8px; padding: 12px; font-weight: 500;">
+                    Save Changes
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
